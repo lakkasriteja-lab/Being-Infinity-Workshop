@@ -1,6 +1,7 @@
 const express=require('express');
 const app=express();
 const port=process.env.PORT||3000;
+app.use(express.json());
 app.use(express.static("FrontEnd"));
 var users = [
     {
@@ -37,8 +38,20 @@ app.get("/api/users/:id", function(req,res){
     }
     return res.status(200).json(users[index]);
 })
-
-
+app.post("/api/users", function(req,res){
+    if(!req.body.name || !req.body.gender || !req.body.image){
+        return res.status(400).json({"message":"Missing required fields"});
+    }
+    var newUser = {
+        "id": nextId++,
+        "name": req.body.name,
+        "gender": req.body.gender,
+        "image": req.body.image
+    };
+    users.push(newUser);
+    return res.status(201).json(newUser);
+});
+app
 app.listen(port,function(){
     console.log("Server is running on:http://localhost:"+port);
 })
