@@ -1,6 +1,9 @@
 h1{
     color:darkgreen;
 }
+body{
+    margin: 0px;
+}
 .card{
     border-style: solid ;
     border-width: 2px;
@@ -23,6 +26,25 @@ h1{
     
 }
 .card button:hover{
+    background-color: rgb(22, 86, 22);
+    color: white;
+    cursor: pointer;
+}
+.navbar{
+    border-style: solid;
+    padding: 10px;
+    width: auto;
+    background-color: bisque;
+    margin-bottom: 50px;
+
+
+}
+.navbar a{
+    padding-right: 10px;
+    text-decoration: none;
+    color: black;
+}
+.navbar a:hover{
     background-color: rgb(22, 86, 22);
     color: white;
     cursor: pointer;
